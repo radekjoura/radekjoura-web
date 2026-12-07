@@ -16,3 +16,6 @@ html[data-theme=dark] .signature .real-filters button[aria-pressed=true],html[da
 .signature .v17-card{min-width:0;overflow-wrap:anywhere}
 @media(max-width:900px){.signature .v17-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.signature .v17-grid{grid-template-columns:1fr}}
+
+.signature .hero img.hero-portrait{width:100%;object-position:56% 15%;}
+@media(max-width:760px){.signature .hero img.hero-portrait{height:auto;min-height:0;max-height:540px;aspect-ratio:4/4;object-position:56% 12%;}}
