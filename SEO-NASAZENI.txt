@@ -1,0 +1,5 @@
+V18.7
+Po nasazení ověřte, že www.radekjoura.cz je preferovaná doména a ostatní varianty přesměrovávají.
+V Google Search Console ověřte doménu a odešlete sitemap.xml.
+GA4 není připojeno: nejprve nastavte souhlas s analytikou a skutečné ID měření. Doporučené události: click_phone, click_email, service_click, generate_lead (až po potvrzeném odeslání), appointment_booked (až po potvrzení termínu). Neposílejte osobní údaje do analytiky.
+Ověřte formuláře, videa, mobilní zobrazení a PageSpeed Insights na nasazeném webu.
