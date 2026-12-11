@@ -1,0 +1,1 @@
+NÁHLED – NEPUBLIKOVAT BEZ SCHVÁLENÍ. development-data.js obsahuje kandidátní projekty z interní evidence bez provizí. Ověřte oprávnění k publikaci a počty. Mapové body jsou orientační středy krajů. Aktuální nabídka je prázdná, převzata z V19.6. Mapa využívá externí Leaflet a OpenStreetMap po kliknutí. Pro nabídky doplňte region podle RJ_REGIONS.

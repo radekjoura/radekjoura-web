@@ -1,0 +1,1 @@
+Nabídky se spravují v nabidka-data.js. Každá položka: published (true až po schválení), kind (sale/rent/upcoming), title, location, summary, price, description, photos (pole relativních cest). Neveřejné údaje do veřejného souboru nevkládejte. Poptávky využívají stávající kontakt.html. Samostatné URL detailů, mapa a kalkulačka budou doplněny po dodání konkrétních nabídek.
