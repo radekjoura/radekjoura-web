@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/spoluprace.html",
+      "destination": "/kariera.html",
+      "permanent": true
+    }
+  ]
+}
