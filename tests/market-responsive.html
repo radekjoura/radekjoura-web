@@ -1,0 +1,36 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>MARKET – mobilní QA</title><style>body{background:#e2e8e8;color:#182a30;font:16px/1.5 system-ui,sans-serif;margin:20px}h1{font-size:26px}#summary{padding:10px 16px;background:white;border-radius:8px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;align-items:start}article{min-width:0;background:#fff;border-radius:8px;padding:12px;overflow:auto}iframe{display:block;border:1px solid #718487;max-width:none;height:844px}li{margin:3px 0}.ok{color:#166534}.bad{color:#b91c1c}h2{font-size:18px}</style></head><body><h1>MARKET – mobilní testy</h1><p id="summary">Probíhá test…</p><main id="previews"></main><script>
+const widths=[320,375,390,430,768];let pending=widths.length,failed=0,passed=0;
+const root=document.querySelector('#previews'),summary=document.querySelector('#summary');
+function run(width){
+const card=document.createElement('article');card.innerHTML='<h2>'+width+' px</h2><ul></ul><iframe title="Náhled MARKET '+width+' px" width="'+width+'" height="844"></iframe>';root.append(card);
+const frame=card.querySelector('iframe'),list=card.querySelector('ul');let phase=0;
+function result(label,ok,more=''){const el=document.createElement('li');el.className=ok?'ok':'bad';el.textContent=(ok?'PASS – ':'FAIL – ')+label+(more?' ('+more+')':'');list.append(el);ok?passed++:failed++;}
+function finish(){phase=2;pending--;summary.textContent=(pending?'Probíhá: ':'HOTOVO: ')+passed+' úspěšných / '+failed+' neúspěšných kontrol. Zbývá '+pending+' rozměrů. Formulář nebyl odeslán.';}
+frame.addEventListener('load',()=>{
+try{
+const d=frame.contentDocument,w=frame.contentWindow;if(d.location.href==='about:blank')return;
+if(phase===0){
+const cookie=d.querySelector('[data-choice="no"]');if(cookie)cookie.click();
+const vp=d.documentElement.clientWidth,scroll=d.documentElement.scrollWidth;
+result('Vodorovné přetečení',scroll<=vp+1,vp+' / '+scroll+' px');
+const columns=el=>w.getComputedStyle(el).gridTemplateColumns.split(' ').length;
+const chart=d.querySelector('.market-chart-grid'), metric=d.querySelector('.market-metric-grid');
+result('Grafy: správný počet sloupců',columns(chart)===(width<=680?1:2),String(columns(chart)));
+result('Karty: správný počet sloupců',columns(metric)===(width<=360?1:2),String(columns(metric)));
+const bounds=[...d.querySelectorAll('.market-main h1,.market-metric,.market-chart,.market-table,.market-cta .btn')].filter(e=>e.getBoundingClientRect().right>vp+1||e.getBoundingClientRect().left< -1||e.scrollWidth>e.clientWidth+2);
+result('Nadpis, karty, tabulka a tlačítko bez ořezu',bounds.length===0,bounds.map(e=>e.className||e.tagName).join(', '));
+result('Archiv: aktuální report',d.querySelector('#market-edition-select')?.value==='report-2026-11');
+const btn=d.querySelector('.menu-toggle'),nav=d.querySelector('#main-nav');
+if(width<=720){btn.click();result('Mobilní menu se otevře',btn.getAttribute('aria-expanded')==='true'&&w.getComputedStyle(nav).display!=='none'&&!!nav.querySelector('a[href="market.html"]'));btn.click();}
+else result('Desktop navigace obsahuje Market',w.getComputedStyle(nav).display!=='none'&&!!nav.querySelector('a[href="market.html"]'));
+phase=1;frame.src=d.querySelector('.market-cta .btn').href;
+}else if(phase===1){
+result('Kontaktní téma předvyplněno',d.querySelector('#lead-topic')?.value==='Pravidelné reporty z trhu');
+result('Kontaktní formulář existuje',!!d.querySelector('#poptavka form'));
+finish();frame.src='/market.html';
+}
+}catch(e){if(phase!==2){result('Testovací chyba',false,String(e));finish();}}
+});frame.src='/market.html';
+}
+widths.forEach(run);
+</script></body></html>
